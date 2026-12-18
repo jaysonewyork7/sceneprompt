@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ScenePrompt — AI Short Video Prompt Generator</title><style>body{font-family:system-ui;margin:0;background:#0b1020;color:#fff}main{max-width:760px;margin:auto;padding:20px}label{display:block;margin:14px 0 6px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #445;box-sizing:border-box}button{padding:12px 16px;border:0;border-radius:10px;margin:10px 6px 0 0;font-weight:700}.card{background:#151c33;padding:16px;border-radius:16px;margin-top:16px}small{color:#b8c0d8}</style></head><body><main><h1>ScenePrompt</h1><p>Generate ready-to-paste prompts for AI short videos and images. No income guarantee — results depend on your content, audience, and platform rules.</p>
+<label>Topic / product</label><input id="topic" value="AI agent company dashboard">
+<label>Template</label><select id="tpl"><option>Product demo</option><option>Before / after</option><option>Talking character</option><option>Image poster</option><option>Story scene</option></select>
+<label>Style</label><select id="style"><option>Cinematic</option><option>Clean tech</option><option>Cartoon 3D</option><option>Realistic UGC</option></select>
+<label>Audience</label><input id="aud" value="small business owners">
+<button onclick="gen()">Generate prompt pack</button><button onclick="copyOut()">Copy</button><button onclick="downloadOut()">Export .txt</button>
+<div class="card"><textarea id="out" rows="16"></textarea><small>Disclose AI-generated content where the platform requires it. Do not claim earnings you cannot prove.</small></div></main>
+<script>
+function gen(){const t=topic.value||'your topic',s=style.value,a=aud.value||'viewers',k=tpl.value;
+out.value=`HOOK (0-3s): Stop scrolling — ${t}, shown in one clear result.\n\nVIDEO PROMPT:\n${s} vertical 9:16 short video, ${k.toLowerCase()} about ${t}, made for ${a}. Open with the finished result, then show 3 fast steps, close-up details, clean captions, natural motion, no watermark, no fake logos, no income claims.\n\nIMAGE PROMPT:\n${s} poster about ${t} for ${a}, bold readable headline, one hero subject, high contrast, mobile-first composition, leave space for text.\n\nSCRIPT:\n1. Problem in one sentence.\n2. Show the result.\n3. Show the 3 steps.\n4. Honest limit.\n5. Call to action: try it / save this / comment your use case.\n\nCAPTION:\n${t} — built step by step. What should I make next?\n\nCHECKLIST:\n- Label AI content if required\n- No guaranteed income claims\n- Check platform rules before posting`;}
+function copyOut(){navigator.clipboard.writeText(out.value)}
+function downloadOut(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.value],{type:'text/plain'}));a.download='sceneprompt.txt';a.click()}
+gen();
+</script></body></html>
