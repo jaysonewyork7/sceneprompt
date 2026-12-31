@@ -1,0 +1,13 @@
+{
+  "name": "sceneprompt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A dependency-free browser prompt-pack generator",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
