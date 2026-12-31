@@ -1,14 +1,17 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ScenePrompt — AI Short Video Prompt Generator</title><style>body{font-family:system-ui;margin:0;background:#0b1020;color:#fff}main{max-width:760px;margin:auto;padding:20px}label{display:block;margin:14px 0 6px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #445;box-sizing:border-box}button{padding:12px 16px;border:0;border-radius:10px;margin:10px 6px 0 0;font-weight:700}.card{background:#151c33;padding:16px;border-radius:16px;margin-top:16px}small{color:#b8c0d8}</style></head><body><main><h1>ScenePrompt</h1><p>Generate ready-to-paste prompts for AI short videos and images. No income guarantee — results depend on your content, audience, and platform rules.</p>
-<label>Topic / product</label><input id="topic" value="AI agent company dashboard">
-<label>Template</label><select id="tpl"><option>Product demo</option><option>Before / after</option><option>Talking character</option><option>Image poster</option><option>Story scene</option></select>
-<label>Style</label><select id="style"><option>Cinematic</option><option>Clean tech</option><option>Cartoon 3D</option><option>Realistic UGC</option></select>
-<label>Audience</label><input id="aud" value="small business owners">
-<button onclick="gen()">Generate prompt pack</button><button onclick="copyOut()">Copy</button><button onclick="downloadOut()">Export .txt</button>
-<div class="card"><textarea id="out" rows="16"></textarea><small>Disclose AI-generated content where the platform requires it. Do not claim earnings you cannot prove.</small></div></main>
-<script>
-function gen(){const t=topic.value||'your topic',s=style.value,a=aud.value||'viewers',k=tpl.value;
-out.value=`HOOK (0-3s): Stop scrolling — ${t}, shown in one clear result.\n\nVIDEO PROMPT:\n${s} vertical 9:16 short video, ${k.toLowerCase()} about ${t}, made for ${a}. Open with the finished result, then show 3 fast steps, close-up details, clean captions, natural motion, no watermark, no fake logos, no income claims.\n\nIMAGE PROMPT:\n${s} poster about ${t} for ${a}, bold readable headline, one hero subject, high contrast, mobile-first composition, leave space for text.\n\nSCRIPT:\n1. Problem in one sentence.\n2. Show the result.\n3. Show the 3 steps.\n4. Honest limit.\n5. Call to action: try it / save this / comment your use case.\n\nCAPTION:\n${t} — built step by step. What should I make next?\n\nCHECKLIST:\n- Label AI content if required\n- No guaranteed income claims\n- Check platform rules before posting`;}
-function copyOut(){navigator.clipboard.writeText(out.value)}
-function downloadOut(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.value],{type:'text/plain'}));a.download='sceneprompt.txt';a.click()}
-gen();
-</script></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free browser-based AI short-video and image prompt pack generator. No account or API key required."><meta name="theme-color" content="#0b1020">
+<title>ScenePrompt — AI Short Video Prompt Generator</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0b1020;color:#f7f8ff}*{box-sizing:border-box}body{margin:0}main{width:min(760px,100%);margin:auto;padding:24px 18px 48px}h1{margin:0 0 8px;font-size:2rem}p,.muted{color:#b8c0d8;line-height:1.55}form,.card{background:#151c33;border:1px solid #293451;border-radius:16px;padding:18px;margin-top:18px}label{display:block;margin:14px 0 6px;font-weight:650}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #44516e;background:#0d1428;color:#fff;font:inherit}textarea{resize:vertical;line-height:1.5}button{padding:12px 16px;border:0;border-radius:10px;margin:14px 8px 0 0;font-weight:700;cursor:pointer;background:#c7b5ff;color:#17112c}button.secondary{background:#303c5c;color:#fff}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a88bff;outline-offset:2px}#status{min-height:1.5em;color:#d8ccff}
+</style></head><body><main>
+<h1>ScenePrompt</h1><p>Generate ready-to-edit prompts for AI short videos and images. Create a hook, video prompt, image prompt, short script, caption and publishing checklist. No account or API key required.</p>
+<form id="prompt-form">
+<label for="topic">Topic or product</label><input id="topic" name="topic" maxlength="240" value="AI agent company dashboard" autocomplete="off">
+<label for="template">Format</label><select id="template" name="template"><option>Product demo</option><option>Before / after</option><option>Talking character</option><option>Image poster</option><option>Story scene</option></select>
+<label for="style">Visual style</label><select id="style" name="style"><option>Cinematic</option><option>Clean tech</option><option>Cartoon 3D</option><option>Realistic UGC</option></select>
+<label for="audience">Audience</label><input id="audience" name="audience" maxlength="160" value="small business owners" autocomplete="off">
+<button type="submit">Generate prompt pack</button><button class="secondary" id="copy" type="button">Copy</button><button class="secondary" id="download" type="button">Export .txt</button>
+</form><section class="card" aria-labelledby="result-title"><h2 id="result-title">Your prompt pack</h2><label for="output">Generated text (editable)</label><textarea id="output" rows="20" spellcheck="true"></textarea><p id="status" role="status" aria-live="polite"></p><small>Review claims and rights before publishing. AI disclosure may be required by your platform. No views, sales or income are guaranteed.</small></section>
+<p class="muted">Runs in your browser. Your prompt inputs are not uploaded to a ScenePrompt server.</p>
+</main><script type="module" src="./app.js"></script></body></html>
