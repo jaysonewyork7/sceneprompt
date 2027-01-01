@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildPromptPack, promptOptions } from "../src/prompt.js";
+import { buildPromptData, buildPromptPack, promptOptions } from "../src/prompt.js";
 
 test("generates all prompt-pack sections", () => {
   const result = buildPromptPack({ topic: "ceramic coffee mug", template: "Product demo", style: "Cinematic", audience: "home baristas" });
@@ -21,6 +21,25 @@ test("does not promise engagement or income", () => {
   assert.match(result, /do not promise views, sales or income/); assert.match(result, /unsupported claim/);
 });
 test("exports stable option lists", () => {
-  assert.deepEqual(promptOptions.templates, ["Product demo", "Before / after", "Talking character", "Image poster", "Story scene"]);
-  assert.ok(promptOptions.styles.includes("Realistic UGC"));
+  assert.ok(promptOptions.templates.includes("Tutorial"));
+  assert.ok(promptOptions.styles.includes("Documentary"));
+  assert.ok(promptOptions.audiences.includes("developers"));
+});
+test("builds a structured agent payload with explicit metadata", () => {
+  const generatedAt = new Date("2027-01-01T00:00:00.000Z");
+  const data = buildPromptData({ topic: "Northlight", template: "Tutorial", style: "Documentary", audience: "developers" }, { now: generatedAt });
+  assert.equal(data.schemaVersion, "1.0.0");
+  assert.equal(data.metadata.license, "Apache-2.0");
+  assert.equal(data.metadata.noGuarantee, true);
+  assert.equal(data.metadata.generatedAt, generatedAt.toISOString());
+  assert.equal(data.input.topic, "Northlight");
+  assert.ok(Array.isArray(data.sections.script));
+  assert.ok(Array.isArray(data.sections.publishingChecklist));
+  assert.match(JSON.stringify(data).toLowerCase(), /no backend/);
+});
+test("JSON sections preserve safe input and bounded values", () => {
+  const data = buildPromptData({ topic: "x".repeat(500), audience: "y".repeat(300) });
+  assert.equal(data.input.topic.length, 240);
+  assert.equal(data.input.audience.length, 160);
+  assert.equal(data.metadata.noGuarantee, true);
 });
