@@ -1,4 +1,4 @@
-import { buildPromptPack } from "./src/prompt.js";
+import { buildPromptData, buildPromptPack } from "./src/prompt.js";
 
 const byId = (id) => document.getElementById(id);
 const form = byId("prompt-form");
@@ -10,7 +10,15 @@ function values() {
 }
 function generate() {
   output.value = buildPromptPack(values());
-  status.textContent = "Prompt pack generated. Review claims and edit before publishing.";
+  status.textContent = "Prompt pack generated locally. Review claims and edit before publishing.";
+}
+function download(filename, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 form.addEventListener("submit", (event) => { event.preventDefault(); generate(); });
 byId("copy").addEventListener("click", async () => {
@@ -25,8 +33,11 @@ byId("copy").addEventListener("click", async () => {
 });
 byId("download").addEventListener("click", () => {
   if (!output.value) generate();
-  const url = URL.createObjectURL(new Blob([output.value], { type: "text/plain;charset=utf-8" }));
-  const link = document.createElement("a"); link.href = url; link.download = "sceneprompt.txt"; link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  download("sceneprompt.txt", output.value, "text/plain;charset=utf-8");
+});
+byId("download-json").addEventListener("click", () => {
+  const data = buildPromptData(values());
+  download("sceneprompt-agent-pack.json", JSON.stringify(data, null, 2), "application/json;charset=utf-8");
+  status.textContent = "Exported structured JSON for agents. Review all claims before use.";
 });
 generate();
