@@ -40,4 +40,9 @@ byId("download-json").addEventListener("click", () => {
   download("sceneprompt-agent-pack.json", JSON.stringify(data, null, 2), "application/json;charset=utf-8");
   status.textContent = "Exported structured JSON for agents. Review all claims before use.";
 });
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 generate();

@@ -1,17 +1,21 @@
 name: ScenePrompt checks
+
 on:
   push:
     branches: [main, "feat/**"]
   pull_request:
     branches: [main]
+
 permissions:
   contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: 22
-      - run: node --test
+          node-version: 24
+      - run: npm test
+      - run: npm run build

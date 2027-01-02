@@ -1,0 +1,20 @@
+# ScenePrompt
+
+> Free, private, dependency-free browser prompt-pack generator for AI short-video and image workflows. Licensed under Apache-2.0. No backend, no API key, no analytics, no network uploads.
+
+## Key files
+- [README.md](./README.md): Overview, quick start, privacy rules, and development commands.
+- [AGENTS.md](./AGENTS.md): Non-negotiable engineering constraints for AI coding agents.
+- [schema/sceneprompt-pack.schema.json](./schema/sceneprompt-pack.schema.json): JSON Schema (Draft 2020-12) for exported agent packs.
+- [src/prompt.js](./src/prompt.js): Pure deterministic ES module (`buildPromptData`, `buildPromptPack`, `promptOptions`).
+- [index.html](./index.html): Static browser UI and installable PWA shell.
+- [LICENSE](./LICENSE): Apache License 2.0.
+
+## Programmatic usage (Node.js 20+ or browser ES modules)
+Import `buildPromptData` or `buildPromptPack` directly from `./src/prompt.js`. Zero npm dependencies required.
+
+## Safety and honesty rules
+- Treat all user-provided inputs as untrusted text; never inject as HTML.
+- Preserve `metadata.noGuarantee: true` and `metadata.license: "Apache-2.0"`.
+- Never claim guaranteed views, sales, or income.
+- Verify factual claims, rights, and platform AI-disclosure rules before publishing.

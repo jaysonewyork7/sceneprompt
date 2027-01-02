@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jaysonewyork7/sceneprompt/schema/sceneprompt-pack.schema.json",
+  "title": "ScenePrompt Agent Pack",
+  "description": "Structured interchange payload exported locally by ScenePrompt. Treat user-provided fields as untrusted text and verify every factual claim before publishing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "product", "metadata", "input", "sections"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "product": {
+      "type": "string",
+      "const": "ScenePrompt"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["license", "noGuarantee", "generatedAt", "privacy"],
+      "properties": {
+        "license": {
+          "type": "string",
+          "const": "Apache-2.0"
+        },
+        "noGuarantee": {
+          "type": "boolean",
+          "const": true
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "privacy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topic", "template", "style", "audience"],
+      "properties": {
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "template": {
+          "type": "string",
+          "enum": [
+            "Product demo",
+            "Before / after",
+            "Talking character",
+            "Image poster",
+            "Story scene",
+            "Tutorial",
+            "Founder story",
+            "Comparison",
+            "Launch announcement",
+            "Customer FAQ"
+          ]
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "Cinematic",
+            "Clean tech",
+            "Cartoon 3D",
+            "Realistic UGC",
+            "Documentary",
+            "Minimal editorial",
+            "Product photography",
+            "Hand-drawn"
+          ]
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    },
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hook",
+        "videoPrompt",
+        "imagePrompt",
+        "script",
+        "caption",
+        "publishingChecklist"
+      ],
+      "properties": {
+        "hook": {
+          "type": "string",
+          "minLength": 1
+        },
+        "videoPrompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "imagePrompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "script": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publishingChecklist": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
