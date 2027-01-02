@@ -69,3 +69,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Do not co
 ## License
 
 Licensed under the [Apache License 2.0](LICENSE).
+
+## Moon Base AI ecosystem
+
+Explore the related open-source projects, their current status, Android CI artifacts and honest integration boundaries in the [Moon Base AI public project directory](https://github.com/jaysonewyork7/muse/blob/main/ECOSYSTEM.md).
