@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "adapterType": "process",
+  "agentSlug": "sceneprompt-studio",
+  "command": "node",
+  "args": ["paperclip/heartbeat.mjs"],
+  "skill": "paperclip/skills/sceneprompt-pack/SKILL.md",
+  "description": "Generates schema-validated ScenePrompt JSON prompt packs for Paperclip tasks."
+}

@@ -73,3 +73,9 @@ Licensed under the [Apache License 2.0](LICENSE).
 ## Moon Base AI ecosystem
 
 Explore the related open-source projects, their current status, Android CI artifacts and honest integration boundaries in the [Moon Base AI public project directory](https://github.com/jaysonewyork7/muse/blob/main/ECOSYSTEM.md).
+
+## Android APK & Paperclip integration
+
+- **Live site:** https://jaysonewyork7.github.io/sceneprompt/
+- **Offline Android APK (`v1.1.0`, zero `INTERNET` permission):** https://github.com/jaysonewyork7/sceneprompt/releases/download/v1.1.0/sceneprompt-v1.1.0-debug.apk (debug build; sideloading and separate device testing required).
+- **Paperclip adapter:** run `node paperclip/heartbeat.mjs` or import via [Paperclip Hub](https://github.com/jaysonewyork7/paperclip-hub). See `paperclip/adapter.json` and `paperclip/skills/sceneprompt-pack/SKILL.md`.
